@@ -10,19 +10,19 @@ extension MobileError {
              let .HostKeyRejected(detail), let .Key(detail):
             return detail
         case .Locked:
-            return "Vault is locked"
+            return String(localized: "Vault is locked")
         case let .AuthFailed(remaining):
-            return "Authentication failed (\(remaining))"
+            return String(localized: "Authentication failed (\(String(remaining)))")
         case let .SecurityKey(_, detail, _):
             return detail
         case .Cancelled:
-            return "Cancelled"
+            return String(localized: "Cancelled")
         case .Closed:
-            return "Connection closed"
+            return String(localized: "Connection closed")
         case .ReadOnlyOffline:
-            return "Read-only while offline"
+            return String(localized: "Read-only while offline")
         case .ReauthRequired:
-            return "Please sign in again"
+            return String(localized: "Please sign in again")
         case let .Other(kind, detail):
             return detail.isEmpty ? kind : detail
         }

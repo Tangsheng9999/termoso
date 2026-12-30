@@ -12,11 +12,11 @@ struct VaultsView: View {
             ScrollView {
                 VStack(spacing: 16) {
                     vaultCard
-                    CardSection("Address book") {
+                    CardSection(String(localized: "Address book")) {
                         NavigationLink {
                             HostsView(model: model, groupId: nil)
                         } label: {
-                            CardRow(title: "Hosts", subtitle: nil, chevron: true) {
+                            CardRow(title: String(localized: "Hosts"), subtitle: nil, chevron: true) {
                                 SymbolTile(systemImage: "server.rack")
                             } trailing: {
                                 countBadge(model.hosts.count)
@@ -25,29 +25,29 @@ struct VaultsView: View {
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("vaults.hosts")
                         RowDivider()
-                        CardRow(title: "Groups", subtitle: nil) {
+                        CardRow(title: String(localized: "Groups"), subtitle: nil) {
                             SymbolTile(systemImage: "folder", tint: .secondary)
                         } trailing: {
                             countBadge(model.groups.count)
                         }
                         RowDivider()
-                        CardRow(title: "Tags", subtitle: nil) {
+                        CardRow(title: String(localized: "Tags"), subtitle: nil) {
                             SymbolTile(systemImage: "tag", tint: .secondary)
                         } trailing: {
                             countBadge(model.tags.count)
                         }
                     }
 
-                    CardSection("Coming next") {
-                        plannedRow("Keychain", systemImage: "key")
+                    CardSection(String(localized: "Coming next")) {
+                        plannedRow(String(localized: "Keychain"), systemImage: "key")
                         RowDivider()
-                        plannedRow("Port forwarding", systemImage: "arrow.left.arrow.right")
+                        plannedRow(String(localized: "Port forwarding"), systemImage: "arrow.left.arrow.right")
                         RowDivider()
-                        plannedRow("Snippets", systemImage: "text.badge.plus")
+                        plannedRow(String(localized: "Snippets"), systemImage: "text.badge.plus")
                         RowDivider()
-                        plannedRow("Known hosts", systemImage: "checkmark.seal")
+                        plannedRow(String(localized: "Known hosts"), systemImage: "checkmark.seal")
                         RowDivider()
-                        plannedRow("History", systemImage: "clock")
+                        plannedRow(String(localized: "History"), systemImage: "clock")
                     }
                     Text("These sections exist in the Rust core already and arrive on iOS in the following updates.")
                         .font(.footnote)
@@ -124,16 +124,16 @@ struct VaultsView: View {
     private func vaultDescription(_ vault: VaultInfo) -> String {
         switch vault.kind {
         case .local:
-            return "Stored only on this device, encrypted with a key from the Keychain."
+            return String(localized: "Stored only on this device, encrypted with a key from the Keychain.")
         case .personal:
-            return "Synced end-to-end encrypted with your account."
+            return String(localized: "Synced end-to-end encrypted with your account.")
         case .team:
             let access = switch vault.access {
-            case .view: "view"
-            case .edit: "edit"
-            case .manage: "manage"
+            case .view: String(localized: "view")
+            case .edit: String(localized: "edit")
+            case .manage: String(localized: "manage")
             }
-            return "Shared with your team · \(access) access" + (vault.locked ? " · key pending" : "")
+            return String(localized: "Shared with your team · \(access) access") + (vault.locked ? String(localized: " · key pending") : "")
         }
     }
 }

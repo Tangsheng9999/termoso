@@ -35,7 +35,7 @@ struct LockedView: View {
             Image(systemName: error == nil ? "lock.fill" : "lock.trianglebadge.exclamationmark")
                 .font(.system(size: 44))
                 .foregroundStyle(.secondary)
-            Text(error == nil ? "Vault locked" : "Couldn't open the vault")
+            Text(error == nil ? String(localized: "Vault locked") : String(localized: "Couldn't open the vault"))
                 .font(.title3.weight(.semibold))
             if let error {
                 Text(error)

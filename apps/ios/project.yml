@@ -8,6 +8,7 @@ options:
   xcodeVersion: "15.0"
   createIntermediateGroups: true
   generateEmptyDirectories: true
+  developmentLanguage: en
 
 settings:
   base:

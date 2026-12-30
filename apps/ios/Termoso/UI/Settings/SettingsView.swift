@@ -62,8 +62,8 @@ struct SettingsView: View {
     private var serverLabel: String {
         switch container.preferences.serverChoice {
         case .cloud: "Termoso Cloud"
-        case .selfHosted: container.preferences.selfHostedURL ?? "Self-hosted"
-        case .offline, .none: "Offline"
+        case .selfHosted: container.preferences.selfHostedURL ?? String(localized: "Self-hosted")
+        case .offline, .none: String(localized: "Offline")
         }
     }
 
@@ -109,7 +109,7 @@ struct SettingsView: View {
             Stepper(value: model.binding(\.keepAliveSeconds, default: 30), in: 0 ... 300, step: 5) {
                 LabeledContent(
                     "Keep-alive",
-                    value: (model.settings?.keepAliveSeconds ?? 30) == 0 ? "Off" : "\(model.settings?.keepAliveSeconds ?? 30) s"
+                    value: (model.settings?.keepAliveSeconds ?? 30) == 0 ? String(localized: "Off") : "\(model.settings?.keepAliveSeconds ?? 30) s"
                 )
             }
         } header: {
@@ -121,7 +121,7 @@ struct SettingsView: View {
 
     private var securitySection: some View {
         Section {
-            LabeledContent("Master key", value: "Keychain · this device only")
+            LabeledContent("Master key", value: String(localized: "Keychain · this device only"))
             Label("Lock with Face ID / Touch ID", systemImage: "faceid")
                 .foregroundStyle(.tertiary)
         } header: {

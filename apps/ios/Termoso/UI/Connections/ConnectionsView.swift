@@ -62,7 +62,7 @@ struct ConnectionsView: View {
     }
 
     private var sessionsCard: some View {
-        CardSection("Terminals") {
+        CardSection(String(localized: "Terminals")) {
             ForEach(Array(store.sessions.reversed().enumerated()), id: \.element.id) { index, session in
                 if index > 0 { RowDivider() }
                 Button {
@@ -96,11 +96,11 @@ struct ConnectionsView: View {
     }
 
     private var newConnectionCard: some View {
-        CardSection("New connection") {
+        CardSection(String(localized: "New connection")) {
             Button {
                 newConnection = true
             } label: {
-                CardRow(title: "Quick connect", subtitle: "user@host:port", chevron: true) {
+                CardRow(title: String(localized: "Quick connect"), subtitle: "user@host:port", chevron: true) {
                     SymbolTile(systemImage: "bolt.horizontal")
                 }
             }
@@ -111,7 +111,7 @@ struct ConnectionsView: View {
                 Button {
                     store.connectLocal()
                 } label: {
-                    CardRow(title: "Local shell", subtitle: "Simulator only") {
+                    CardRow(title: String(localized: "Local shell"), subtitle: String(localized: "Simulator only")) {
                         SymbolTile(systemImage: "terminal", tint: .secondary)
                     }
                 }

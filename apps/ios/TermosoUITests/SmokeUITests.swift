@@ -8,8 +8,26 @@ final class SmokeUITests: XCTestCase {
     override func setUpWithError() throws {
         continueAfterFailure = false
         app = XCUIApplication()
-        app.launchArguments = ["--ui-test"]
+        app.launchArguments = ["--ui-test", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
+    }
+
+    func testSimplifiedChineseWelcomeAndTabs() throws {
+        app.terminate()
+        app.launchArguments = ["--ui-test", "-AppleLanguages", "(zh-Hans)", "-AppleLocale", "zh_CN"]
+        app.launch()
+
+        let offline = el("welcome.offline")
+        XCTAssertTrue(offline.waitForExistence(timeout: 20))
+        XCTAssertTrue(app.buttons["继续离线使用"].exists || app.staticTexts["继续离线使用"].exists)
+        snap("zh-Hans-welcome")
+        offline.tap()
+
+        let profile = app.tabBars.buttons["个人资料"]
+        XCTAssertTrue(profile.waitForExistence(timeout: 10))
+        profile.tap()
+        XCTAssertTrue(el("settings.theme").waitForExistence(timeout: 5))
+        snap("zh-Hans-profile")
     }
 
     func testWelcomeOfflineAddHostAndSettings() throws {

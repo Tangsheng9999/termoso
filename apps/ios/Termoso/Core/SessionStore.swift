@@ -11,7 +11,7 @@ enum SessionOrigin: Hashable {
     var title: String {
         switch self {
         case let .host(_, _, label, _): label
-        case .local: "Local shell"
+        case .local: String(localized: "Local shell")
         case let .quick(target): target.username.isEmpty ? target.host : "\(target.username)@\(target.host)"
         }
     }
@@ -33,7 +33,7 @@ final class TerminalSession: Identifiable {
 
     private(set) var handle: SshSession?
     var title: String
-    var state: SessionState = .connecting(detail: "Starting…", stage: .connecting, hop: nil)
+    var state: SessionState = .connecting(detail: String(localized: "Starting…"), stage: .connecting, hop: nil)
     /// Bumped by the core whenever the grid changed; the terminal view
     /// re-reads `frame()` on the next display cycle.
     var frameTick = 0
@@ -64,9 +64,9 @@ final class TerminalSession: Identifiable {
 
     var stateLabel: String {
         switch state {
-        case let .connecting(detail, _, _): detail.isEmpty ? "Connecting…" : detail
-        case .connected: "Connected"
-        case let .closed(reason): reason.map { "Closed · \($0)" } ?? "Closed"
+        case let .connecting(detail, _, _): detail.isEmpty ? String(localized: "Connecting…") : detail
+        case .connected: String(localized: "Connected")
+        case let .closed(reason): reason.map { String(localized: "Closed · \($0)") } ?? String(localized: "Closed")
         case let .failed(_, message): message
         }
     }

@@ -15,13 +15,13 @@ struct HostsView: View {
     @State private var alert: String?
 
     private var title: String {
-        groupId.flatMap { model.group($0)?.label } ?? "Hosts"
+        groupId.flatMap { model.group($0)?.label } ?? String(localized: "Hosts")
     }
 
     var body: some View {
         ScrollView {
             VStack(spacing: 16) {
-                SearchField(prompt: "Search hosts", text: $search, identifier: "hosts.search")
+                SearchField(prompt: String(localized: "Search hosts"), text: $search, identifier: "hosts.search")
                 if let tagFilter {
                     HStack {
                         Button {
@@ -40,7 +40,7 @@ struct HostsView: View {
                 if search.isEmpty {
                     let groups = model.groups(inGroup: groupId)
                     if !groups.isEmpty {
-                        CardSection("Groups") {
+                        CardSection(String(localized: "Groups")) {
                             ForEach(Array(groups.enumerated()), id: \.element.id) { index, group in
                                 if index > 0 { RowDivider() }
                                 NavigationLink {
@@ -59,7 +59,7 @@ struct HostsView: View {
                 }
 
                 let hosts = model.hosts(inGroup: groupId, matching: search, tag: tagFilter)
-                CardSection(search.isEmpty ? "Hosts" : "Results") {
+                CardSection(search.isEmpty ? String(localized: "Hosts") : String(localized: "Results")) {
                     if hosts.isEmpty {
                         emptyState
                     } else {
@@ -124,7 +124,7 @@ struct HostsView: View {
             Image(systemName: search.isEmpty ? "server.rack" : "magnifyingglass")
                 .font(.largeTitle)
                 .foregroundStyle(.tertiary)
-            Text(search.isEmpty ? "No hosts yet" : "Nothing matches “\(search)”")
+            Text(search.isEmpty ? String(localized: "No hosts yet") : String(localized: "Nothing matches “\(search)”"))
                 .font(.headline)
             if search.isEmpty {
                 Text("Add a server with the + button. Everything is stored encrypted on this device.")
@@ -212,10 +212,10 @@ struct GroupRow: View {
 
     private var summary: String {
         var parts: [String] = []
-        if group.hostCount > 0 { parts.append("\(group.hostCount) host\(group.hostCount == 1 ? "" : "s")") }
-        if group.groupCount > 0 { parts.append("\(group.groupCount) group\(group.groupCount == 1 ? "" : "s")") }
-        if group.hasConfig { parts.append("shared settings") }
-        return parts.isEmpty ? "Empty" : parts.joined(separator: " · ")
+        if group.hostCount > 0 { parts.append(group.hostCount == 1 ? String(localized: "\(String(group.hostCount)) host") : String(localized: "\(String(group.hostCount)) hosts")) }
+        if group.groupCount > 0 { parts.append(group.groupCount == 1 ? String(localized: "\(String(group.groupCount)) group") : String(localized: "\(String(group.groupCount)) groups")) }
+        if group.hasConfig { parts.append(String(localized: "shared settings")) }
+        return parts.isEmpty ? String(localized: "Empty") : parts.joined(separator: " · ")
     }
 }
 
