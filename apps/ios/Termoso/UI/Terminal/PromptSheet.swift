@@ -44,15 +44,15 @@ struct PromptSheet: View {
 
     private var title: String {
         switch prompt.request {
-        case .hostKeyUnknown: "New host key"
-        case .hostKeyChanged: "Host key changed"
-        case .certificate: "Untrusted certificate"
-        case .username: "Username"
-        case .password: "Password"
-        case .passphrase: "Key passphrase"
-        case .securityKeyPin: "Security key PIN"
-        case .securityKeyInsert: "Security key"
-        case let .keyboardInteractive(name, _, _): name.isEmpty ? "Authentication" : name
+        case .hostKeyUnknown: String(localized: "New host key")
+        case .hostKeyChanged: String(localized: "Host key changed")
+        case .certificate: String(localized: "Untrusted certificate")
+        case .username: String(localized: "Username")
+        case .password: String(localized: "Password")
+        case .passphrase: String(localized: "Key passphrase")
+        case .securityKeyPin: String(localized: "Security key PIN")
+        case .securityKeyInsert: String(localized: "Security key")
+        case let .keyboardInteractive(name, _, _): name.isEmpty ? String(localized: "Authentication") : name
         }
     }
 
@@ -79,8 +79,8 @@ struct PromptSheet: View {
                 Label("The key of \(host) differs from the one saved earlier. Someone could be intercepting the connection — or the server was reinstalled.", systemImage: "exclamationmark.triangle.fill")
                     .foregroundStyle(.red)
                 LabeledContent("Key type", value: keyType)
-                fingerprintRow(oldFingerprint, label: "Saved")
-                fingerprintRow(newFingerprint, label: "Offered")
+                fingerprintRow(oldFingerprint, label: String(localized: "Saved"))
+                fingerprintRow(newFingerprint, label: String(localized: "Offered"))
             }
             Section {
                 Button("Connect once") { answer(.hostKey(decision: .acceptOnce)) }
@@ -91,7 +91,7 @@ struct PromptSheet: View {
         case let .certificate(host, fingerprint):
             Section {
                 LabeledContent("Host", value: host)
-                fingerprintRow(fingerprint, label: "TLS certificate (SHA-256)")
+                fingerprintRow(fingerprint, label: String(localized: "TLS certificate (SHA-256)"))
             } footer: {
                 Text("The certificate of this server is not trusted by the system. Compare the fingerprint with one you trust before pinning it.")
             }
@@ -153,7 +153,7 @@ struct PromptSheet: View {
                     .accessibilityIdentifier("prompt.secret")
             } footer: {
                 if retry {
-                    Text(retries.map { "Wrong PIN — \($0) attempts left." } ?? "Wrong PIN.").foregroundStyle(.red)
+                    Text(retries.map { String(localized: "Wrong PIN — \(String($0)) attempts left.") } ?? String(localized: "Wrong PIN.")).foregroundStyle(.red)
                 }
             }
             connectButton
@@ -161,8 +161,8 @@ struct PromptSheet: View {
         case let .securityKeyInsert(keyLabel, wrongDevice):
             Section {
                 Label(
-                    wrongDevice ? "A different security key is connected. Insert the one that holds \(keyLabel)."
-                        : "Security keys over USB/NFC are not wired up on iOS yet, so \(keyLabel) cannot be used here.",
+                    wrongDevice ? String(localized: "A different security key is connected. Insert the one that holds \(keyLabel).")
+                        : String(localized: "Security keys over USB/NFC are not wired up on iOS yet, so \(keyLabel) cannot be used here."),
                     systemImage: "key.radiowaves.forward"
                 )
             }
@@ -202,7 +202,7 @@ struct PromptSheet: View {
         }
     }
 
-    private func fingerprintRow(_ fingerprint: String, label: String = "Fingerprint") -> some View {
+    private func fingerprintRow(_ fingerprint: String, label: String = String(localized: "Fingerprint")) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(label).font(.footnote).foregroundStyle(.secondary)
             Text(fingerprint)

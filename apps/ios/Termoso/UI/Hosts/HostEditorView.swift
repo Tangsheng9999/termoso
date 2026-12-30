@@ -46,7 +46,7 @@ struct HostEditorView: View {
                     ProgressView()
                 }
             }
-            .navigationTitle(isNew ? "New host" : "Edit host")
+            .navigationTitle(isNew ? String(localized: "New host") : String(localized: "Edit host"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -124,7 +124,7 @@ struct HostEditorView: View {
                 Toggle("SSH", isOn: binding.ssh)
                     .accessibilityIdentifier("hostEditor.ssh")
                 if current.ssh {
-                    OptionalNumberField("Port", value: binding.port, placeholder: "22")
+                    OptionalNumberField(String(localized: "Port"), value: binding.port, placeholder: "22")
                         .accessibilityIdentifier("hostEditor.port")
                     TextField("Username", text: binding.username)
                         .textInputAutocapitalization(.never)
@@ -162,7 +162,7 @@ struct HostEditorView: View {
                 Toggle("Telnet", isOn: $telnetEnabled)
                     .accessibilityIdentifier("hostEditor.telnet")
                 if telnetEnabled {
-                    OptionalNumberField("Port", value: $telnet.port, placeholder: "23")
+                    OptionalNumberField(String(localized: "Port"), value: $telnet.port, placeholder: "23")
                     TextField("Username", text: $telnet.username)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
@@ -186,8 +186,8 @@ struct HostEditorView: View {
             serverKeySection(current)
 
             Section("Advanced") {
-                OptionalNumberField("Keep-alive (s)", value: binding.keepAliveInterval, placeholder: "off")
-                OptionalNumberField("Timeout (s)", value: binding.timeout, placeholder: "default")
+                OptionalNumberField(String(localized: "Keep-alive (s)"), value: binding.keepAliveInterval, placeholder: String(localized: "off"))
+                OptionalNumberField(String(localized: "Timeout (s)"), value: binding.timeout, placeholder: String(localized: "default"))
                 TextField("Notes", text: binding.notes, axis: .vertical)
                     .lineLimit(2 ... 6)
             }
@@ -248,7 +248,7 @@ struct HostEditorView: View {
             }
             .buttonStyle(.borderless)
         } else {
-            SecureField(clear.wrappedValue ? "Password removed on save" : "Password", text: text)
+            SecureField(clear.wrappedValue ? String(localized: "Password removed on save") : String(localized: "Password"), text: text)
                 .textContentType(.password)
                 .accessibilityIdentifier(identifier)
         }
@@ -306,19 +306,19 @@ struct HostEditorView: View {
                 Text("Not pinned yet: the fingerprint is confirmed on first connection.").foregroundStyle(.secondary)
             }
             ForEach(here, id: \.id) { pin in
-                pinRow(pin, where: isTeam ? "team" : nil, removable: canWrite)
+                pinRow(pin, where: isTeam ? String(localized: "team") : nil, removable: canWrite)
             }
             ForEach(elsewhere, id: \.id) { pin in
                 let other = model.vaults.first { $0.id == pin.vaultId }
-                pinRow(pin, where: other.map { $0.kind == .local ? "this device" : $0.name } ?? "another vault", removable: false)
+                pinRow(pin, where: other.map { $0.kind == .local ? String(localized: "this device") : $0.name } ?? String(localized: "another vault"), removable: false)
             }
             if canWrite, !host.isEmpty {
                 if !elsewhere.isEmpty {
-                    Button(isTeam ? "Pin for the team" : "Pin in this vault") {
+                    Button(isTeam ? String(localized: "Pin for the team") : String(localized: "Pin in this vault")) {
                         pinHostKey(host: host, port: port, publicKey: nil, vaultId: current.vaultId)
                     }
                 }
-                Button(showPaste ? "Cancel" : "Paste public key") { showPaste.toggle() }
+                Button(showPaste ? String(localized: "Cancel") : String(localized: "Paste public key")) { showPaste.toggle() }
                 if showPaste {
                     TextField("ssh-ed25519 AAAA… (ssh-keyscan line)", text: $pastedKey, axis: .vertical)
                         .font(.system(.footnote, design: .monospaced))
@@ -338,8 +338,8 @@ struct HostEditorView: View {
         } footer: {
             if !host.isEmpty, !pins.isEmpty {
                 Text(isTeam
-                    ? "Pinned keys sync to every team member: they connect without a fingerprint prompt, and a different key is refused."
-                    : "Keys accepted on first connection are pinned here; a different key is refused.")
+                    ? String(localized: "Pinned keys sync to every team member: they connect without a fingerprint prompt, and a different key is refused.")
+                    : String(localized: "Keys accepted on first connection are pinned here; a different key is refused."))
             }
         }
         .task(id: "\(host):\(port)") { loadPins(host: host, port: port) }

@@ -18,7 +18,7 @@ struct WelcomeView: View {
                 VStack(spacing: 12) {
                     choice(
                         title: "Termoso Cloud",
-                        subtitle: "Free end-to-end encrypted sync. The server only ever stores ciphertext.",
+                        subtitle: String(localized: "Free end-to-end encrypted sync. The server only ever stores ciphertext."),
                         systemImage: "icloud",
                         identifier: "welcome.cloud",
                         prominent: true
@@ -26,8 +26,8 @@ struct WelcomeView: View {
                         container.completeWelcome(choice: .cloud)
                     }
                     choice(
-                        title: "Self-hosted server",
-                        subtitle: "Your own Termoso instance — same app, your infrastructure.",
+                        title: String(localized: "Self-hosted server"),
+                        subtitle: String(localized: "Your own Termoso instance — same app, your infrastructure."),
                         systemImage: "server.rack",
                         identifier: "welcome.selfHosted"
                     ) {

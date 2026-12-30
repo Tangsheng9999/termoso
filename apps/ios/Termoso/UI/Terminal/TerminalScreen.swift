@@ -215,7 +215,7 @@ struct TerminalScreen: View {
                 Text(session.origin.title)
                     .font(.headline)
                     .foregroundStyle(.white)
-                Text(detail.isEmpty ? "Connecting…" : detail)
+                Text(detail.isEmpty ? String(localized: "Connecting…") : detail)
                     .font(.footnote)
                     .foregroundStyle(Theme.terminalMuted)
                     .accessibilityIdentifier("terminal.state.connecting")
@@ -231,9 +231,9 @@ struct TerminalScreen: View {
         case .connected:
             EmptyView()
         case let .closed(reason):
-            finishedOverlay(session, title: "Session closed", detail: reason ?? "The connection was closed.", identifier: "terminal.state.closed")
+            finishedOverlay(session, title: String(localized: "Session closed"), detail: reason ?? String(localized: "The connection was closed."), identifier: "terminal.state.closed")
         case let .failed(_, message):
-            finishedOverlay(session, title: "Connection failed", detail: message, identifier: "terminal.state.failed")
+            finishedOverlay(session, title: String(localized: "Connection failed"), detail: message, identifier: "terminal.state.failed")
         }
     }
 
