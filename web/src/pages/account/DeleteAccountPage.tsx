@@ -65,13 +65,11 @@ export function DeleteAccountPage() {
             {owned.length > 0 && (
               <Alert severity="warning">
                 {trx(
-                  "You own {length} {v1} ( {v2}). Transfer ownership or delete  {v3} first on the  {v4}  page.",
+                  "Teams you own: {count} ({names}). Transfer ownership or delete the listed teams on the {teamPage} page first.",
                   {
-                    length: owned.length,
-                    v1: owned.length === 1 ? "team" : "teams",
-                    v2: owned.map((t) => t.name).join(", "),
-                    v3: owned.length === 1 ? "it" : "them",
-                    v4: (
+                    count: owned.length,
+                    names: owned.map((t) => t.name).join(", "),
+                    teamPage: (
                       <Link component={RouterLink} to="/team">
                         {tr("Team")}
                       </Link>

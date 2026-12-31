@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { tr, trx } from "@/i18n";
+import { tr, trn, trx } from "@/i18n";
 import {
   Alert,
   Avatar,
@@ -110,7 +110,7 @@ export function DevicesPage() {
           )
         }
       />
-      <Section title={`${list.length} ${list.length === 1 ? "device" : "devices"}`} disablePadding>
+      <Section title={trn(list.length, "{count} device", "{count} devices")} disablePadding>
         {list.length === 0 ? (
           <EmptyState title={tr("No devices")} />
         ) : (
@@ -201,10 +201,11 @@ export function DevicesPage() {
         onCancel={() => setRevokeOthers(false)}
         onConfirm={() => revoke.mutate(others.map((d) => d.id))}
       >
-        {trx("{length} {v1} will be signed out. This browser stays signed in.", {
-          length: others.length,
-          v1: others.length === 1 ? "device" : "devices",
-        })}
+        {trn(
+          others.length,
+          "{count} device will be signed out. This browser stays signed in.",
+          "{count} devices will be signed out. This browser stays signed in.",
+        )}
       </ConfirmDialog>
     </>
   );
