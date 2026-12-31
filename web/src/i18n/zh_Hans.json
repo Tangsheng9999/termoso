@@ -1047,7 +1047,7 @@
   "Somebody is sharing a live terminal with you. It opens in the Termoso app, end-to-end encrypted — the server only relays ciphertext.": "有人正在向您实时共享终端。终端将在 Termoso 应用中打开，并采用端到端加密；服务器仅转发密文。",
   "Something went wrong": "操作失败",
   "Sort by": "排序依据",
-  "source": "来源",
+  "source": "源码",
   "Source": "来源",
   "Splunk HEC": "Splunk HEC",
   "SSH key": "SSH 密钥",
