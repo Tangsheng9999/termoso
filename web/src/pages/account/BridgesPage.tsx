@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { tr, trx } from "@/i18n";
+import { tr, trn, trx } from "@/i18n";
 import {
   Alert,
   Avatar,
@@ -516,10 +516,11 @@ export function BridgesPage() {
                               <Chip
                                 size="small"
                                 color="warning"
-                                label={tr("{length} {v1} rotated — re-seal", {
-                                  length: pending.length,
-                                  v1: pending.length === 1 ? "key" : "keys",
-                                })}
+                                label={trn(
+                                  pending.length,
+                                  "{count} key rotated — re-seal",
+                                  "{count} keys rotated — re-seal",
+                                )}
                                 onClick={() => setEditing(b)}
                               />
                             )}

@@ -264,6 +264,7 @@ function General({ s, update }: SectionProps) {
               <MenuItem value="system">{tr("Follow system")}</MenuItem>
               <MenuItem value="en">{LOCALE_NAMES.en}</MenuItem>
               <MenuItem value="ru">{LOCALE_NAMES.ru}</MenuItem>
+              <MenuItem value="zh-Hans">{LOCALE_NAMES["zh-Hans"]}</MenuItem>
             </TextField>
           }
         />

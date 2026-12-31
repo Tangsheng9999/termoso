@@ -1,15 +1,13 @@
 # Translating Termoso
 
-English is the source language and lives in code; Russian ships with every
-app. Each app keeps its strings in a Weblate-readable file, so a new language
-is a new file plus one line to register it:
+English is the source language and lives in code. Desktop, web and Android keep their strings in Weblate-readable files; adding a language requires a resource file and registration in each app:
 
 | App                   | Source                                             | Translations                        | Format                             |
 | --------------------- | -------------------------------------------------- | ----------------------------------- | ---------------------------------- |
 | Desktop               | `apps/desktop/src/i18n/en.json` (generated)        | `apps/desktop/src/i18n/<lang>.json` | JSON key-value, key = English text |
 | Web cabinet + landing | `web/src/i18n/en.json` (generated)                 | `web/src/i18n/<lang>.json`          | JSON key-value                     |
 | Android               | `apps/android/app/src/main/res/values/strings.xml` | `values-<lang>/strings.xml`         | Android resources                  |
-| iOS                   | `apps/ios`                                         | not open for translation yet        |                                    |
+| iOS                   | SwiftUI literals and `String(localized:)`          | `Resources/<lang>.lproj/Localizable.strings` | Apple strings (not in Weblate yet) |
 
 ## Rules
 
@@ -18,11 +16,12 @@ is a new file plus one line to register it:
 - Plural entries (used with `trn(count, one, other)`) are keyed by the English
   plural form only (`other`; the singular is just the English fallback) and
   list the forms for the language separated by `|`: Russian uses
-  `one|few|many`, English `one|other` (order per language is in
+  `one|few|many`, English `one|other`, Simplified Chinese uses only `other` (order per language is in
   `src/i18n/index.ts`).
-- Do not add an entry identical to the source; the desktop tests
-  (`apps/desktop/src/i18n/i18n.test.ts`) fail on identity entries and on
-  missing placeholders.
+- Do not leave an ordinary UI string identical to the source. Reviewed
+  language-neutral entries (brand names, protocols, file names and identifiers)
+  are allowed; the desktop tests (`apps/desktop/src/i18n/i18n.test.ts`) check
+  these exceptions and missing placeholders.
 - Android strings follow the usual `strings.xml` rules; names stay as in
   `values/strings.xml`.
 
@@ -44,3 +43,13 @@ is a new file plus one line to register it:
 3. Adding a language: create the file, then register it in
    `apps/desktop/src/i18n/index.ts` / `web/src/i18n/index.ts` (the table lookup
    and the language picker) or `values-<lang>/` for Android.
+
+4. Simplified Chinese uses the BCP 47 runtime tag `zh-Hans`. The desktop/web Weblate
+   resources use `zh_Hans.json`; Android uses `values-b+zh+Hans/strings.xml`.
+   Do not map Traditional Chinese to Simplified Chinese. Keep unlocalized
+   messages in English rather than copying them as translated.
+5. iOS uses native Apple localization with system/per-app language selection.
+   Keep literal SwiftUI labels localizable and use `String(localized:)` for
+   known UI strings passed through `String` parameters. Leave server messages,
+   hostnames and user-provided text unchanged. Test new locales with Xcode
+   and the simulator. An iOS Weblate component is a separate setup task.

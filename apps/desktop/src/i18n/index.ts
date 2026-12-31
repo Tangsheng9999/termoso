@@ -4,21 +4,27 @@
 
 import { createElement, Fragment, useSyncExternalStore, type ReactNode } from "react";
 import { ru } from "./ru";
+import zhHans from "./zh_Hans.json";
 
 /** `system` follows the OS / webview locale. */
-export type Language = "system" | "en" | "ru";
-export type Locale = "en" | "ru";
+export type Locale = "en" | "ru" | "zh-Hans";
+export type Language = "system" | Locale;
 
-export const LANGUAGES: readonly Language[] = ["system", "en", "ru"];
+export const LANGUAGES: readonly Language[] = ["system", "en", "ru", "zh-Hans"];
 
 /** Names shown in the language picker, each in its own language. */
-export const LOCALE_NAMES: Record<Locale, string> = { en: "English", ru: "Русский" };
+export const LOCALE_NAMES: Record<Locale, string> = {
+  en: "English",
+  ru: "Русский",
+  "zh-Hans": "简体中文",
+};
 
 const STORAGE_KEY = "termoso.language";
 
 const TABLES: Record<Locale, Readonly<Record<string, string>> | undefined> = {
   en: undefined,
   ru,
+  "zh-Hans": zhHans,
 };
 
 export type Vars = Record<string, string | number>;
@@ -36,17 +42,29 @@ function load(): Language {
   }
 }
 
+/** Pick a supported locale in system preference order. Do not treat Traditional Chinese as Simplified. */
+export function resolveSystemLocale(tags: readonly string[]): Locale {
+  for (const tag of tags) {
+    try {
+      const candidate = new Intl.Locale(tag);
+      if (candidate.language === "en") return "en";
+      if (candidate.language === "ru") return "ru";
+      if (candidate.language === "zh" && candidate.maximize().script === "Hans") return "zh-Hans";
+    } catch {
+      // Ignore malformed locale tags and continue with the next preference.
+    }
+  }
+  return "en";
+}
+
 export function systemLocale(): Locale {
-  const tags =
+  return resolveSystemLocale(
     typeof navigator === "undefined"
       ? []
       : navigator.languages.length
         ? navigator.languages
-        : [navigator.language];
-  for (const tag of tags) {
-    if (tag.toLowerCase().startsWith("ru")) return "ru";
-  }
-  return "en";
+        : [navigator.language],
+  );
 }
 
 let setting: Language = load();
@@ -63,7 +81,7 @@ function apply() {
 }
 apply();
 
-/** The stored preference (`system` | `en` | `ru`). */
+/** The stored preference (`system` or a supported locale). */
 export function language(): Language {
   return setting;
 }
@@ -141,7 +159,8 @@ export function trn(count: number, one: string, other: string, vars?: Vars): str
   const translated = table?.[other];
   if (translated === undefined) return interpolate(count === 1 ? one : other, all);
   const forms = translated.split("|");
-  const order = locale === "ru" ? ["one", "few", "many"] : ["one", "other"];
+  const order =
+    locale === "ru" ? ["one", "few", "many"] : locale === "zh-Hans" ? ["other"] : ["one", "other"];
   const i = order.indexOf(plurals.select(count));
   const form = forms[i === -1 ? forms.length - 1 : Math.min(i, forms.length - 1)] ?? other;
   return interpolate(form, all);

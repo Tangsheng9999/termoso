@@ -927,10 +927,13 @@ function DigestSection({ team }: { team: Team }) {
       snack.notify(
         next === "off"
           ? tr("Activity digest turned off")
-          : tr("You'll receive the {v1} digest at {v2}", {
-              v1: digestLabel[next].toLowerCase(),
-              v2: session?.user.email ?? "your address",
-            }),
+          : next === "weekly"
+            ? tr("You'll receive the weekly digest at {address}", {
+                address: session?.user.email ?? tr("your address"),
+              })
+            : tr("You'll receive the daily digest at {address}", {
+                address: session?.user.email ?? tr("your address"),
+              }),
       );
     },
     onError: (e) => snack.error(errorMessage(e)),
@@ -940,13 +943,10 @@ function DigestSection({ team }: { team: Team }) {
     onSuccess: (r) => {
       snack.notify(
         r.sent
-          ? tr("Sent — {events} {v1}", {
-              events: r.events,
-              v1: r.events === 1 ? "event" : "events",
-            })
-          : tr("Nothing to send: no activity in the last {v1}", {
-              v1: cadence === "weekly" ? "week" : "day",
-            }),
+          ? trn(r.events, "Sent — {count} event", "Sent — {count} events")
+          : cadence === "weekly"
+            ? tr("Nothing to send: no activity in the last week")
+            : tr("Nothing to send: no activity in the last day"),
       );
     },
     onError: (e) => snack.error(errorMessage(e)),
